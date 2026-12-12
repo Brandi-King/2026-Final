@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electronic Student Grade Book</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">STUDENT SERVICES PORTAL</p>
+      <h1>Electronic Grade Book</h1>
+      <p class="subtitle">Student records, academic progress & family communication</p>
+    </div>
+    <div class="header-mark" aria-hidden="true">✦</div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="toolbar panel">
+      <div>
+        <label for="studentSelect">Choose a student</label>
+        <select id="studentSelect"></select>
+      </div>
+      <div class="toolbar-actions">
+        <button id="saveButton" class="button button-primary">Save records</button>
+        <span id="saveStatus" class="status" aria-live="polite">Ready</span>
+      </div>
+    </section>
+
+    <section class="student-heading">
+      <div>
+        <p class="eyebrow">STUDENT PROFILE</p>
+        <h2 id="studentHeading">Student Name</h2>
+        <p id="studentSubheading" class="muted"></p>
+      </div>
+      <span class="student-badge">ACTIVE RECORD</span>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / PROFILE</p><h3>Student & Parent Information</h3></div>
+      </div>
+      <form id="profileForm" class="form-grid">
+        <label>First name<input id="firstName" required></label>
+        <label>Last name<input id="lastName" required></label>
+        <label>Date of birth<input id="dob" type="date"></label>
+        <label>Parent's last name<input id="parentLastName"></label>
+        <label class="span-two">Parent email address<input id="parentEmail" type="email" placeholder="parent@example.com"></label>
+        <div class="form-actions span-two"><button class="button button-outline" type="submit">Update profile</button></div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 / ACADEMICS</p><h3>Grade Book</h3></div>
+        <div class="average-box"><span>Grade average</span><strong id="averageValue">—</strong></div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Subject</th><th>Grade (%)</th><th>Teacher</th></tr></thead>
+          <tbody id="gradesBody"></tbody>
+        </table>
+      </div>
+      <p class="help-text">The average is calculated from the five subject grades.</p>
+      <button id="updateGrades" class="button button-outline">Update grades</button>
+    </section>
+
+    <div class="two-column">
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">03 / COMMUNICATION</p><h3>Monthly Student Notes</h3></div></div>
+        <label for="noteMonth">Month</label>
+        <input id="noteMonth" type="month">
+        <label for="noteText">Student note</label>
+        <textarea id="noteText" rows="4" placeholder="Enter an observation, achievement, or area of support..."></textarea>
+        <button id="addNote" class="button button-primary">Submit note</button>
+        <div id="notesList" class="notes-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">04 / FAMILY</p><h3>Conference Appointment</h3></div></div>
+        <label for="conference">Appointment date and time</label>
+        <input id="conference" type="datetime-local">
+        <button id="saveConference" class="button button-outline">Save appointment</button>
+        <p id="conferenceDisplay" class="detail-line">No appointment scheduled.</p>
+      </section>
+    </div>
+
+    <div class="two-column">
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">05 / STUDENT SUPPORT</p><h3>School Supply List</h3></div></div>
+        <label for="supplyInput">Add a supply</label>
+        <div class="inline-entry"><input id="supplyInput" placeholder="Example: notebooks"><button id="addSupply" class="button button-outline">Add</button></div>
+        <ul id="supplyList" class="check-list"></ul>
+        <button id="emailSupplies" class="button button-primary">Email list to parent</button>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">06 / HEALTH RECORD</p><h3>Immunization Tracker</h3></div></div>
+        <p class="help-text">For this class demonstration, two sample immunization entries are shown for each student.</p>
+        <ul id="immunizationList" class="immunization-list"></ul>
+      </section>
+    </div>
+
+    <section class="save-panel">
+      <div><strong>Local project storage</strong></div>
+      <span id="storageStatus" class="storage-pill">Not saved yet</span>
+    </section>
+    <footer>Electronic Grade Book · Brandi King 2026</footer>
+  </main>
+</body>
+</html>
